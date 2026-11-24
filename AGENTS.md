@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep leaf routes thin and use the shared terminal shell at the root so navigation and account state remain consistent.
+- Keep typed demo fixtures and provenance envelopes separate from provider interfaces; future real APIs must not silently fall back to invented values.
+- Browser account operations use the generated Cloud client with owner-scoped RLS; introduce authenticated server functions for future provider or model calls, never browser secrets.
+- Store only basic profile fields and preferences; add future authorization in a separate protected roles table, never editable profile metadata.
+- Personal portfolio cost basis stays in native currencies; do not aggregate unlike currencies or calculate returns without actual quotes and FX data.

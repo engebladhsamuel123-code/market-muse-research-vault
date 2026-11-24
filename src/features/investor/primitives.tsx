@@ -7,7 +7,7 @@ import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/u
 import {markets,demoSeries,stocks,demoNews,type Stock} from './data';
 export function DemoBadge(){return <span className="demo-badge">DEMO DATA</span>}
 export function DemoNotice(){return <div className="demo-notice"><Info/><span>Demo workspace. Market values, charts and rankings are synthetic—not real-time financial data.</span></div>}
-export function SectionTitle({title,children,link}:{title:string;children?:ReactNode;link?:'market'|'opportunities'|'news'|'ai-analysis'}){return <div className="section-title"><h2>{title}{children}</h2>{link&&<Link to={`/${link}`}>View all <ArrowUpRight/></Link>}</div>}
+export function SectionTitle({title,children,link}:{title:string;children?:ReactNode;link?:'market'|'opportunities'|'news'|'ai-analysis'|undefined}){return <div className="section-title"><h2>{title}{children}</h2>{link&&<Link to={`/${link}`}>View all <ArrowUpRight/></Link>}</div>}
 export function PageHeading({title,subtitle,children}:{title:string;subtitle:string;children?:ReactNode}){return <div className="page-heading"><div><h1>{title}</h1><p>{subtitle}</p></div><div className="heading-actions">{children}</div></div>}
 export function Tag({value}:{value:string}){return <span className={`tag ${['LOW','BULLISH','STRONG','SUPPORTIVE'].includes(value)?'positive':['HIGH','BEARISH'].includes(value)?'negative':'warning'}`}>{value}</span>}
 export function Meter({value}:{value:number}){return <span className="mini-bar" style={{'--meter':`${value}%`} as CSSProperties}><span/></span>}

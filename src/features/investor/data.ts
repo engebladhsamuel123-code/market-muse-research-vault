@@ -19,7 +19,7 @@ const catalog = [
  ['VOLV-B','Volvo AB','Industrials','Sweden','SEK',52,76,83,86,72,76,80,'MEDIUM'],
  ['INVE-B','Investor AB','Financials','Sweden','SEK',93,79,88,84,75,80,88,'LOW'],
 ] as const;
-export const stocks: Stock[] = catalog.map(([ticker,name,sector,country,currency,cap,momentum,fundamentals,valuation,sentiment,macro,riskScore,risk]) => { const scores = {momentum,fundamentals,valuation,sentiment,macro,risk:riskScore}; return {ticker,name,sector,country,currency,cap,scores,risk,score:weightedScore(scores),isDemo:true}; }).sort((a,b)=>b.score-a.score);
+export const stocks: Stock[] = catalog.map(([ticker,name,sector,country,currency,cap,momentum,fundamentals,valuation,sentiment,macro,riskScore,risk]) => { const scores = {momentum,fundamentals,valuation,sentiment,macro,risk:riskScore}; return {ticker,name,sector,country,currency,cap,scores,risk,score:weightedScore(scores),isDemo:true as const}; }).sort((a,b)=>b.score-a.score);
 export const markets = [
  {symbol:'SPX',name:'S&P 500',value:'5,842.47',change:1.24}, {symbol:'IXIC',name:'Nasdaq',value:'18,426.32',change:1.78}, {symbol:'OMXS30',name:'OMX Stockholm 30',value:'2,564.18',change:.63},
  {symbol:'STOXX',name:'STOXX Europe 600',value:'508.72',change:.41}, {symbol:'BTC',name:'Bitcoin',value:'$67,842.50',change:2.36}, {symbol:'XAU',name:'Gold',value:'$2,654.80',change:-.32},
