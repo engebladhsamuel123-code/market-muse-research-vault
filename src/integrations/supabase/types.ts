@@ -17,31 +17,49 @@ export type Database = {
       ai_analysis: {
         Row: {
           agent: string
+          agent_version: string | null
           as_of: string
           created_at: string
+          currency: string | null
           id: string
+          input_point_ids: string[]
+          is_demo: boolean
           model: string
           payload: Json
+          period: string | null
+          schema_version: string | null
           source: string
           ticker: string
         }
         Insert: {
           agent: string
+          agent_version?: string | null
           as_of: string
           created_at?: string
+          currency?: string | null
           id?: string
+          input_point_ids?: string[]
+          is_demo?: boolean
           model: string
           payload: Json
+          period?: string | null
+          schema_version?: string | null
           source: string
           ticker: string
         }
         Update: {
           agent?: string
+          agent_version?: string | null
           as_of?: string
           created_at?: string
+          currency?: string | null
           id?: string
+          input_point_ids?: string[]
+          is_demo?: boolean
           model?: string
           payload?: Json
+          period?: string | null
+          schema_version?: string | null
           source?: string
           ticker?: string
         }
@@ -59,9 +77,15 @@ export type Database = {
         Row: {
           as_of: string
           components: Json
+          components_provenance: Json
           created_at: string
+          currency: string | null
           id: string
+          input_point_ids: string[]
           is_demo: boolean
+          methodology_version: string | null
+          period: string | null
+          source: string | null
           ticker: string
           total: number
           weights: Json
@@ -69,9 +93,15 @@ export type Database = {
         Insert: {
           as_of: string
           components: Json
+          components_provenance?: Json
           created_at?: string
+          currency?: string | null
           id?: string
+          input_point_ids?: string[]
           is_demo?: boolean
+          methodology_version?: string | null
+          period?: string | null
+          source?: string | null
           ticker: string
           total: number
           weights: Json
@@ -79,9 +109,15 @@ export type Database = {
         Update: {
           as_of?: string
           components?: Json
+          components_provenance?: Json
           created_at?: string
+          currency?: string | null
           id?: string
+          input_point_ids?: string[]
           is_demo?: boolean
+          methodology_version?: string | null
+          period?: string | null
+          source?: string | null
           ticker?: string
           total?: number
           weights?: Json
@@ -199,35 +235,168 @@ export type Database = {
         }
         Relationships: []
       }
+      financial_data_points: {
+        Row: {
+          available_at: string
+          created_at: string
+          currency: string
+          data_type: string
+          id: string
+          ingestion_id: string
+          input_point_ids: string[]
+          is_demo: boolean
+          methodology_version: string | null
+          observed_at: string
+          period: string
+          provenance: string
+          source: string
+          ticker: string
+          unit: string
+          value: number
+        }
+        Insert: {
+          available_at: string
+          created_at?: string
+          currency: string
+          data_type: string
+          id: string
+          ingestion_id: string
+          input_point_ids?: string[]
+          is_demo?: boolean
+          methodology_version?: string | null
+          observed_at: string
+          period: string
+          provenance: string
+          source: string
+          ticker: string
+          unit: string
+          value: number
+        }
+        Update: {
+          available_at?: string
+          created_at?: string
+          currency?: string
+          data_type?: string
+          id?: string
+          ingestion_id?: string
+          input_point_ids?: string[]
+          is_demo?: boolean
+          methodology_version?: string | null
+          observed_at?: string
+          period?: string
+          provenance?: string
+          source?: string
+          ticker?: string
+          unit?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "financial_data_points_ingestion_id_fkey"
+            columns: ["ingestion_id"]
+            isOneToOne: false
+            referencedRelation: "ingestion_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "financial_data_points_ticker_fkey"
+            columns: ["ticker"]
+            isOneToOne: false
+            referencedRelation: "stocks"
+            referencedColumns: ["ticker"]
+          },
+        ]
+      }
       fundamentals: {
         Row: {
           as_of: string
           created_at: string
+          currency: string | null
+          debt_equity: number | null
+          ebitda: number | null
+          ebitda_margin: number | null
+          eps: number | null
+          eps_growth: number | null
+          ev_ebitda: number | null
+          forward_pe: number | null
+          free_cash_flow: number | null
           id: string
+          ingestion_id: string | null
           is_demo: boolean
+          market_cap: number | null
           metrics: Json
+          pe: number | null
+          period: string | null
+          point_ids: string[]
+          published_at: string | null
+          revenue: number | null
+          revenue_growth: number | null
+          roic: number | null
           source: string
           ticker: string
         }
         Insert: {
           as_of: string
           created_at?: string
+          currency?: string | null
+          debt_equity?: number | null
+          ebitda?: number | null
+          ebitda_margin?: number | null
+          eps?: number | null
+          eps_growth?: number | null
+          ev_ebitda?: number | null
+          forward_pe?: number | null
+          free_cash_flow?: number | null
           id?: string
+          ingestion_id?: string | null
           is_demo?: boolean
+          market_cap?: number | null
           metrics?: Json
+          pe?: number | null
+          period?: string | null
+          point_ids?: string[]
+          published_at?: string | null
+          revenue?: number | null
+          revenue_growth?: number | null
+          roic?: number | null
           source: string
           ticker: string
         }
         Update: {
           as_of?: string
           created_at?: string
+          currency?: string | null
+          debt_equity?: number | null
+          ebitda?: number | null
+          ebitda_margin?: number | null
+          eps?: number | null
+          eps_growth?: number | null
+          ev_ebitda?: number | null
+          forward_pe?: number | null
+          free_cash_flow?: number | null
           id?: string
+          ingestion_id?: string | null
           is_demo?: boolean
+          market_cap?: number | null
           metrics?: Json
+          pe?: number | null
+          period?: string | null
+          point_ids?: string[]
+          published_at?: string | null
+          revenue?: number | null
+          revenue_growth?: number | null
+          roic?: number | null
           source?: string
           ticker?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "fundamentals_ingestion_id_fkey"
+            columns: ["ingestion_id"]
+            isOneToOne: false
+            referencedRelation: "ingestion_runs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "fundamentals_ticker_fkey"
             columns: ["ticker"]
@@ -237,13 +406,58 @@ export type Database = {
           },
         ]
       }
+      ingestion_runs: {
+        Row: {
+          adapter_version: string
+          completed_at: string | null
+          created_at: string
+          dataset_key: string
+          error_code: string | null
+          id: string
+          is_demo: boolean
+          point_count: number
+          source: string
+          started_at: string
+          status: string
+        }
+        Insert: {
+          adapter_version: string
+          completed_at?: string | null
+          created_at?: string
+          dataset_key: string
+          error_code?: string | null
+          id: string
+          is_demo?: boolean
+          point_count?: number
+          source: string
+          started_at: string
+          status: string
+        }
+        Update: {
+          adapter_version?: string
+          completed_at?: string | null
+          created_at?: string
+          dataset_key?: string
+          error_code?: string | null
+          id?: string
+          is_demo?: boolean
+          point_count?: number
+          source?: string
+          started_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
       news: {
         Row: {
           created_at: string
+          fetched_at: string | null
           headline: string
           id: string
           importance: string | null
+          ingestion_id: string | null
           is_demo: boolean
+          provider_article_id: string | null
           published_at: string
           sector: string | null
           source: string
@@ -252,10 +466,13 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          fetched_at?: string | null
           headline: string
           id?: string
           importance?: string | null
+          ingestion_id?: string | null
           is_demo?: boolean
+          provider_article_id?: string | null
           published_at: string
           sector?: string | null
           source: string
@@ -264,10 +481,13 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          fetched_at?: string | null
           headline?: string
           id?: string
           importance?: string | null
+          ingestion_id?: string | null
           is_demo?: boolean
+          provider_article_id?: string | null
           published_at?: string
           sector?: string | null
           source?: string
@@ -275,6 +495,13 @@ export type Database = {
           url?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "news_ingestion_id_fkey"
+            columns: ["ingestion_id"]
+            isOneToOne: false
+            referencedRelation: "ingestion_runs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "news_ticker_fkey"
             columns: ["ticker"]
@@ -355,36 +582,73 @@ export type Database = {
       }
       price_history: {
         Row: {
+          adjusted_close: number | null
+          adjustment_basis: string | null
+          available_at: string | null
           close: number
           created_at: string
+          currency: string | null
+          high: number | null
           id: string
+          ingestion_id: string | null
           is_demo: boolean
+          low: number | null
           observed_at: string
+          open: number | null
+          period: string | null
+          point_ids: string[]
           source: string
           ticker: string
           volume: number | null
         }
         Insert: {
+          adjusted_close?: number | null
+          adjustment_basis?: string | null
+          available_at?: string | null
           close: number
           created_at?: string
+          currency?: string | null
+          high?: number | null
           id?: string
+          ingestion_id?: string | null
           is_demo?: boolean
+          low?: number | null
           observed_at: string
+          open?: number | null
+          period?: string | null
+          point_ids?: string[]
           source: string
           ticker: string
           volume?: number | null
         }
         Update: {
+          adjusted_close?: number | null
+          adjustment_basis?: string | null
+          available_at?: string | null
           close?: number
           created_at?: string
+          currency?: string | null
+          high?: number | null
           id?: string
+          ingestion_id?: string | null
           is_demo?: boolean
+          low?: number | null
           observed_at?: string
+          open?: number | null
+          period?: string | null
+          point_ids?: string[]
           source?: string
           ticker?: string
           volume?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "price_history_ingestion_id_fkey"
+            columns: ["ingestion_id"]
+            isOneToOne: false
+            referencedRelation: "ingestion_runs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "price_history_ticker_fkey"
             columns: ["ticker"]
@@ -423,28 +687,43 @@ export type Database = {
       }
       sentiment: {
         Row: {
+          as_of: string | null
           category: string
           confidence: number | null
           created_at: string
           id: string
+          is_demo: boolean
+          methodology_version: string | null
           model: string
           news_id: string
+          source: string | null
+          ticker: string | null
         }
         Insert: {
+          as_of?: string | null
           category: string
           confidence?: number | null
           created_at?: string
           id?: string
+          is_demo?: boolean
+          methodology_version?: string | null
           model: string
           news_id: string
+          source?: string | null
+          ticker?: string | null
         }
         Update: {
+          as_of?: string | null
           category?: string
           confidence?: number | null
           created_at?: string
           id?: string
+          is_demo?: boolean
+          methodology_version?: string | null
           model?: string
           news_id?: string
+          source?: string | null
+          ticker?: string | null
         }
         Relationships: [
           {
@@ -454,6 +733,13 @@ export type Database = {
             referencedRelation: "news"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "sentiment_ticker_fkey"
+            columns: ["ticker"]
+            isOneToOne: false
+            referencedRelation: "stocks"
+            referencedColumns: ["ticker"]
+          },
         ]
       }
       stocks: {
@@ -461,9 +747,15 @@ export type Database = {
           country: string
           created_at: string
           currency: string
+          current_price: number | null
+          current_price_point_id: string | null
+          exchange: string | null
           is_demo: boolean
           market_cap: number | null
           name: string
+          price_source: string | null
+          price_timestamp: string | null
+          provider_symbols: Json
           sector: string
           source: string
           ticker: string
@@ -472,9 +764,15 @@ export type Database = {
           country: string
           created_at?: string
           currency: string
+          current_price?: number | null
+          current_price_point_id?: string | null
+          exchange?: string | null
           is_demo?: boolean
           market_cap?: number | null
           name: string
+          price_source?: string | null
+          price_timestamp?: string | null
+          provider_symbols?: Json
           sector: string
           source?: string
           ticker: string
@@ -483,44 +781,116 @@ export type Database = {
           country?: string
           created_at?: string
           currency?: string
+          current_price?: number | null
+          current_price_point_id?: string | null
+          exchange?: string | null
           is_demo?: boolean
           market_cap?: number | null
           name?: string
+          price_source?: string | null
+          price_timestamp?: string | null
+          provider_symbols?: Json
           sector?: string
           source?: string
           ticker?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "stocks_current_price_point_id_fkey"
+            columns: ["current_price_point_id"]
+            isOneToOne: false
+            referencedRelation: "financial_data_points"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       technical_indicators: {
         Row: {
           as_of: string
+          atr: number | null
           created_at: string
+          currency: string | null
           id: string
+          ingestion_id: string | null
+          input_point_ids: string[]
           is_demo: boolean
+          macd: number | null
+          macd_histogram: number | null
+          macd_signal: number | null
+          methodology_version: string | null
           metrics: Json
+          momentum: number | null
+          period: string | null
+          relative_strength: number | null
+          relative_volume: number | null
+          rsi: number | null
+          sma_20: number | null
+          sma_200: number | null
+          sma_50: number | null
           source: string
           ticker: string
+          volatility: number | null
         }
         Insert: {
           as_of: string
+          atr?: number | null
           created_at?: string
+          currency?: string | null
           id?: string
+          ingestion_id?: string | null
+          input_point_ids?: string[]
           is_demo?: boolean
+          macd?: number | null
+          macd_histogram?: number | null
+          macd_signal?: number | null
+          methodology_version?: string | null
           metrics?: Json
+          momentum?: number | null
+          period?: string | null
+          relative_strength?: number | null
+          relative_volume?: number | null
+          rsi?: number | null
+          sma_20?: number | null
+          sma_200?: number | null
+          sma_50?: number | null
           source: string
           ticker: string
+          volatility?: number | null
         }
         Update: {
           as_of?: string
+          atr?: number | null
           created_at?: string
+          currency?: string | null
           id?: string
+          ingestion_id?: string | null
+          input_point_ids?: string[]
           is_demo?: boolean
+          macd?: number | null
+          macd_histogram?: number | null
+          macd_signal?: number | null
+          methodology_version?: string | null
           metrics?: Json
+          momentum?: number | null
+          period?: string | null
+          relative_strength?: number | null
+          relative_volume?: number | null
+          rsi?: number | null
+          sma_20?: number | null
+          sma_200?: number | null
+          sma_50?: number | null
           source?: string
           ticker?: string
+          volatility?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "technical_indicators_ingestion_id_fkey"
+            columns: ["ingestion_id"]
+            isOneToOne: false
+            referencedRelation: "ingestion_runs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "technical_indicators_ticker_fkey"
             columns: ["ticker"]
@@ -564,7 +934,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      ingest_financial_batch: {
+        Args: { _points: Json; _prices: Json; _run: Json }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

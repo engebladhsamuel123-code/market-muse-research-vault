@@ -1,0 +1,4 @@
+import {agentOutputSchema,type AgentOutput,type ResearchSnapshot,type PipelineState,type ResearchAgent} from './contracts';
+import {requireProductionEvidence} from './normalization';
+export function validateAgentOutput(raw:unknown,input:ResearchSnapshot):AgentOutput{requireProductionEvidence(input.points,input.asOf);const output=agentOutputSchema.parse(raw);if(output.ticker!==input.ticker||output.asOf!==input.asOf)throw new Error('Agent output does not match research snapshot');const ids=new Set(input.points.map(p=>p.id));if(output.evidencePointIds.some(id=>!ids.has(id)))throw new Error('Agent cited unknown evidence');return output;}
+export async function runResearchAgent(agent:ResearchAgent|null,input:ResearchSnapshot):Promise<PipelineState<AgentOutput>>{if(!agent)return {status:'not_connected',reason:'AI analysis not connected'};requireProductionEvidence(input.points,input.asOf);return {status:'ready',data:validateAgentOutput(await agent.research(input),input)};}

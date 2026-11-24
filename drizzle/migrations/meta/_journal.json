@@ -15,6 +15,13 @@
       "when": 1795421718721,
       "tag": "0001_private_user_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795511540846,
+      "tag": "0002_traceable_market_data_architecture",
+      "breakpoints": true
     }
   ]
 }
