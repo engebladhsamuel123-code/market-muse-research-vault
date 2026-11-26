@@ -588,6 +588,7 @@ export type Database = {
           close: number
           created_at: string
           currency: string | null
+          fetched_at: string | null
           high: number | null
           id: string
           ingestion_id: string | null
@@ -597,6 +598,7 @@ export type Database = {
           open: number | null
           period: string | null
           point_ids: string[]
+          provider_symbol: string | null
           source: string
           ticker: string
           volume: number | null
@@ -608,6 +610,7 @@ export type Database = {
           close: number
           created_at?: string
           currency?: string | null
+          fetched_at?: string | null
           high?: number | null
           id?: string
           ingestion_id?: string | null
@@ -617,6 +620,7 @@ export type Database = {
           open?: number | null
           period?: string | null
           point_ids?: string[]
+          provider_symbol?: string | null
           source: string
           ticker: string
           volume?: number | null
@@ -628,6 +632,7 @@ export type Database = {
           close?: number
           created_at?: string
           currency?: string | null
+          fetched_at?: string | null
           high?: number | null
           id?: string
           ingestion_id?: string | null
@@ -637,6 +642,7 @@ export type Database = {
           open?: number | null
           period?: string | null
           point_ids?: string[]
+          provider_symbol?: string | null
           source?: string
           ticker?: string
           volume?: number | null

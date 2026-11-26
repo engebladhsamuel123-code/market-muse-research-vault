@@ -9,3 +9,19 @@ export function toEodhdSymbol(ticker:string, currency:string){
   return `${t}.${suffix}`;
 }
 export const CHART_PERIOD_DAYS: Record<string,number|null> = { '1D':1,'1W':7,'1M':31,'3M':92,'6M':183,'1Y':366,'3Y':1096,'5Y':1827,'MAX':null };
+export const PROVIDER_SYMBOL=/^[A-Z0-9-]{1,15}\.[A-Z]{1,6}$/;
+/** Route param → EODHD symbol; null when it can't be resolved without guessing. */
+export function resolveProviderSymbol(param:string, demoCurrency?:string){
+  const p=param.toUpperCase();
+  if(PROVIDER_SYMBOL.test(p)) return p;
+  if(!demoCurrency) return null;
+  try{return toEodhdSymbol(p,demoCurrency);}catch{return null;}
+}
+/** Keep bars inside the selected period, measured back from the latest trading date. */
+export function sliceByPeriod<T extends {date:string}>(series:T[], period:string){
+  const days=CHART_PERIOD_DAYS[period];
+  if(days==null||series.length===0) return series;
+  const last=new Date(series[series.length-1]!.date+'T00:00:00Z').getTime();
+  const cutoff=last-days*86400_000;
+  return series.filter(b=>new Date(b.date+'T00:00:00Z').getTime()>cutoff);
+}
