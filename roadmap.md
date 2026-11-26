@@ -13,6 +13,6 @@
 - [ ] Server ingestion/read interfaces; no external API connections
 - [ ] Test pipeline and report existing/new tables and integration gaps
 ## Real market data (prices first)
-- [ ] Confirm provider and API key (blocked on user)
-- [ ] Stocks/price_history schema, ingestion, Refresh action
-- [ ] Dashboard and stock page LIVE/DELAYED labels, chart periods (brief truncated)
+- [x] Confirm provider and API key
+- [x] Price history storage, stock charts, search, connection check
+- [x] Stock page EOD/Delayed labels and chart periods
