@@ -6,7 +6,7 @@ import {AreaChart,Area,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer} fr
 import {Button} from '@/components/ui/button';
 import {useAuth} from '@/features/investor/auth';
 import {getStockPrices,type PriceResult} from './market.functions';
-import {CHART_PERIOD_DAYS,sliceByPeriod} from './symbols';
+import {CHART_PERIOD_DAYS,sliceByPeriod,latestEod} from './symbols';
 
 const PERIODS=Object.keys(CHART_PERIOD_DAYS);
 const fmt=(n:number,c:string)=>`${n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} ${c}`;
@@ -21,12 +21,14 @@ export function DataLabel({value}:{value:'EOD'|'Delayed'|'Real-time'}){return <s
 export function MarketUnavailable({reason}:{reason:string}){return <div className="empty-state"><h2>Market data unavailable</h2><p>{reason}</p></div>}
 
 export function PriceStat({result}:{result:PriceResult|undefined}){
-  if(!result?.ok) return <div className="stat"><p>Current price / daily change</p><strong>—</strong><p className="mt-2">Market data unavailable</p></div>;
-  const q=result.quote;const lastBar=result.series[result.series.length-1]!;
-  return <div className="stat"><p className="flex items-center gap-2">{q?'Latest quote':'Last close'} <DataLabel value={q?'Delayed':'EOD'}/></p>
-    <strong className="mono">{fmt(q?.price??lastBar.close,result.currency)}</strong>
-    {q&&Number.isFinite(q.change)&&<p className={`mt-2 mono ${q.change>=0?'positive':'negative'}`}>{q.change>=0?'+':''}{q.change.toFixed(2)} ({q.changePct>=0?'+':''}{q.changePct.toFixed(2)}%)</p>}
-    <p className="mt-1 text-[10px] muted">EODHD · {q?`quote ${ts(q.asOf)}`:`close ${result.lastTradingDate}`}</p></div>;
+  const e=result?.ok?latestEod(result.series):null;
+  if(!result?.ok||!e) return <div className="stat"><p>Last close / daily change</p><strong>—</strong><p className="mt-2">Market data unavailable</p></div>;
+  const q=result.quote;
+  return <div className="stat" data-testid="price-stat"><p className="flex items-center gap-2">Last close <DataLabel value="EOD"/></p>
+    <strong className="mono">{fmt(e.close,result.currency)}</strong>
+    {e.change!=null&&e.changePct!=null&&<p className={`mt-2 mono ${e.change>=0?'positive':'negative'}`}>{e.change>=0?'+':''}{e.change.toFixed(2)} ({e.changePct>=0?'+':''}{e.changePct.toFixed(2)}%) vs prior close</p>}
+    <p className="mt-1 text-[10px] muted">EODHD · close {e.date}{result.fetchedAt?` · updated ${ts(result.fetchedAt)}`:''}</p>
+    {q&&<p className="mt-1 text-[10px] muted flex items-center gap-1"><DataLabel value="Delayed"/> {fmt(q.price,result.currency)} · {ts(q.asOf)}</p>}</div>;
 }
 
 export function RealPriceChart({symbol,withQuote=true}:{symbol:string|null;withQuote?:boolean}){

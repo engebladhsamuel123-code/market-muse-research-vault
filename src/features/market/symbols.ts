@@ -25,3 +25,9 @@ export function sliceByPeriod<T extends {date:string}>(series:T[], period:string
   const cutoff=last-days*86400_000;
   return series.filter(b=>new Date(b.date+'T00:00:00Z').getTime()>cutoff);
 }
+/** Latest stored EOD close and day change vs the previous stored close. Shared by Dashboard and stock pages so one symbol shows one price. */
+export function latestEod<T extends {date:string;close:number}>(series:T[]){
+  const last=series[series.length-1];if(!last)return null;const prev=series[series.length-2];
+  const change=prev?last.close-prev.close:null;
+  return {close:last.close,date:last.date,prevClose:prev?.close??null,change,changePct:prev&&change!=null?change/prev.close*100:null};
+}

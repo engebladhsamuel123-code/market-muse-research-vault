@@ -10,3 +10,10 @@ describe('Research rules',()=>{
  it('never presents demo scores as real data',()=>expect(stocks.every(s=>s.isDemo)).toBe(true));
  it('does not fabricate AI or backtests',()=>expect(connectionStatus).toEqual({market:'not_connected',ai:'not_connected',backtesting:'not_connected'}));
 });
+
+import {latestEod,sliceByPeriod} from '@/features/market/symbols';
+describe('latestEod',()=>{
+  it('uses last two real closes',()=>{const r=latestEod([{date:'2026-01-01',close:100},{date:'2026-01-02',close:110}])!;expect(r.close).toBe(110);expect(r.changePct).toBeCloseTo(10);});
+  it('no change with one bar',()=>{expect(latestEod([{date:'2026-01-01',close:5}])!.change).toBeNull();});
+  it('period slice narrows range',()=>{const s=Array.from({length:400},(_,i)=>({date:new Date(Date.UTC(2025,0,1)+i*86400_000).toISOString().slice(0,10)}));expect(sliceByPeriod(s,'1W').length).toBe(7);expect(sliceByPeriod(s,'MAX').length).toBe(400);});
+});
