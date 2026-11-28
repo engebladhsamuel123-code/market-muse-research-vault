@@ -11,7 +11,7 @@ export type PriceResult=
   |{ok:false;symbol:string;error:string};
 
 // Signed-in only: the free EODHD plan has a small daily request budget.
-export const getStockPrices=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(d=>z.object({symbol:symbolSchema}).parse(d)).handler(async({data}):Promise<PriceResult>=>{
+export const getStockPrices=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(d=>z.object({symbol:symbolSchema,quote:z.boolean().optional()}).parse(d)).handler(async({data}):Promise<PriceResult>=>{
   const symbol=data.symbol;
   const {fetchEod,fetchQuote,searchSymbols}=await import('./eodhd.server');
   const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
@@ -40,7 +40,7 @@ export const getStockPrices=createServerFn({method:'POST'}).middleware([requireS
     if(error)throw error;
     if(!bars?.length)return {ok:false,symbol,error:'EODHD returned no price history for this symbol'};
     let quote:Extract<PriceResult,{ok:true}>['quote']=null;
-    try{const q=await fetchQuote(symbol);const p=Number(q.close);if(Number.isFinite(p)&&Number(q.timestamp)>0)quote={price:p,change:Number(q.change),changePct:Number(q.change_p),asOf:new Date(Number(q.timestamp)*1000).toISOString(),status:'Delayed'};}catch{quote=null;}
+    if(data.quote!==false)try{const q=await fetchQuote(symbol);const p=Number(q.close);if(Number.isFinite(p)&&Number(q.timestamp)>0)quote={price:p,change:Number(q.change),changePct:Number(q.change_p),asOf:new Date(Number(q.timestamp)*1000).toISOString(),status:'Delayed'};}catch{quote=null;}
     const last=bars[bars.length-1]!;
     return {ok:true,symbol,name:stock.name,exchange:stock.exchange??'',country:stock.country,currency:stock.currency,source:'EODHD',stored,
       series:bars.map(b=>({date:b.observed_at.slice(0,10),open:b.open,high:b.high,low:b.low,close:b.close,adjClose:b.adjusted_close,volume:b.volume})),

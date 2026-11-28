@@ -12,9 +12,9 @@ const PERIODS=Object.keys(CHART_PERIOD_DAYS);
 const fmt=(n:number,c:string)=>`${n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} ${c}`;
 const ts=(iso:string)=>new Date(iso).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
 
-export function usePrices(symbol:string|null){
+export function usePrices(symbol:string|null,withQuote=true){
   const {user}=useAuth();const fetchPrices=useServerFn(getStockPrices);
-  return useQuery({queryKey:['prices',symbol],enabled:!!user&&!!symbol,staleTime:10*60_000,retry:false,queryFn:()=>fetchPrices({data:{symbol:symbol!}})});
+  return useQuery({queryKey:['prices',symbol,withQuote],enabled:!!user&&!!symbol,staleTime:10*60_000,retry:false,queryFn:()=>fetchPrices({data:{symbol:symbol!,quote:withQuote}})});
 }
 export function DataLabel({value}:{value:'EOD'|'Delayed'|'Real-time'}){return <span className={`tag ${value==='Real-time'?'positive':'warning'}`}>{value}</span>}
 
@@ -29,8 +29,8 @@ export function PriceStat({result}:{result:PriceResult|undefined}){
     <p className="mt-1 text-[10px] muted">EODHD · {q?`quote ${ts(q.asOf)}`:`close ${result.lastTradingDate}`}</p></div>;
 }
 
-export function RealPriceChart({symbol}:{symbol:string|null}){
-  const {user}=useAuth();const q=usePrices(symbol);const [period,setPeriod]=useState('1Y');
+export function RealPriceChart({symbol,withQuote=true}:{symbol:string|null;withQuote?:boolean}){
+  const {user}=useAuth();const q=usePrices(symbol,withQuote);const [period,setPeriod]=useState('1Y');
   if(!symbol) return <MarketUnavailable reason="No verified EODHD symbol for this company."/>;
   if(!user) return <div className="empty-state"><h2>Sign in to load market data</h2><p>Real EODHD prices are available to signed-in users.</p><Button asChild variant="outline" size="sm"><Link to="/login">Sign in</Link></Button></div>;
   if(q.isLoading) return <p className="muted text-xs py-16 text-center">Loading EODHD prices for {symbol}…</p>;
