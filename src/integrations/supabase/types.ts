@@ -691,6 +691,146 @@ export type Database = {
         }
         Relationships: []
       }
+      quant_metrics: {
+        Row: {
+          benchmark_symbol: string | null
+          calculated_at: string
+          calculation_date: string
+          currency: string
+          explanation: string
+          history_start: string | null
+          id: string
+          latest_close: number | null
+          macd: number | null
+          macd_histogram: number | null
+          macd_signal: number | null
+          max_drawdown: number | null
+          methodology_version: string
+          missing: Json
+          momentum_score: number | null
+          observations: number
+          price_vs_sma20: number | null
+          price_vs_sma200: number | null
+          price_vs_sma50: number | null
+          quant_score: number | null
+          relative_strength_score: number | null
+          return_1m: number | null
+          return_1w: number | null
+          return_1y: number | null
+          return_3m: number | null
+          return_6m: number | null
+          risk_score: number | null
+          rs_1m: number | null
+          rs_1y: number | null
+          rs_3m: number | null
+          rs_6m: number | null
+          rsi14: number | null
+          sma20: number | null
+          sma200: number | null
+          sma50: number | null
+          source: string
+          stock_id: string
+          technical_score: number | null
+          trend_score: number | null
+          volatility_20d: number | null
+          volatility_60d: number | null
+        }
+        Insert: {
+          benchmark_symbol?: string | null
+          calculated_at?: string
+          calculation_date: string
+          currency: string
+          explanation?: string
+          history_start?: string | null
+          id?: string
+          latest_close?: number | null
+          macd?: number | null
+          macd_histogram?: number | null
+          macd_signal?: number | null
+          max_drawdown?: number | null
+          methodology_version: string
+          missing?: Json
+          momentum_score?: number | null
+          observations: number
+          price_vs_sma20?: number | null
+          price_vs_sma200?: number | null
+          price_vs_sma50?: number | null
+          quant_score?: number | null
+          relative_strength_score?: number | null
+          return_1m?: number | null
+          return_1w?: number | null
+          return_1y?: number | null
+          return_3m?: number | null
+          return_6m?: number | null
+          risk_score?: number | null
+          rs_1m?: number | null
+          rs_1y?: number | null
+          rs_3m?: number | null
+          rs_6m?: number | null
+          rsi14?: number | null
+          sma20?: number | null
+          sma200?: number | null
+          sma50?: number | null
+          source?: string
+          stock_id: string
+          technical_score?: number | null
+          trend_score?: number | null
+          volatility_20d?: number | null
+          volatility_60d?: number | null
+        }
+        Update: {
+          benchmark_symbol?: string | null
+          calculated_at?: string
+          calculation_date?: string
+          currency?: string
+          explanation?: string
+          history_start?: string | null
+          id?: string
+          latest_close?: number | null
+          macd?: number | null
+          macd_histogram?: number | null
+          macd_signal?: number | null
+          max_drawdown?: number | null
+          methodology_version?: string
+          missing?: Json
+          momentum_score?: number | null
+          observations?: number
+          price_vs_sma20?: number | null
+          price_vs_sma200?: number | null
+          price_vs_sma50?: number | null
+          quant_score?: number | null
+          relative_strength_score?: number | null
+          return_1m?: number | null
+          return_1w?: number | null
+          return_1y?: number | null
+          return_3m?: number | null
+          return_6m?: number | null
+          risk_score?: number | null
+          rs_1m?: number | null
+          rs_1y?: number | null
+          rs_3m?: number | null
+          rs_6m?: number | null
+          rsi14?: number | null
+          sma20?: number | null
+          sma200?: number | null
+          sma50?: number | null
+          source?: string
+          stock_id?: string
+          technical_score?: number | null
+          trend_score?: number | null
+          volatility_20d?: number | null
+          volatility_60d?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quant_metrics_stock_id_fkey"
+            columns: ["stock_id"]
+            isOneToOne: false
+            referencedRelation: "stocks"
+            referencedColumns: ["ticker"]
+          },
+        ]
+      }
       sentiment: {
         Row: {
           as_of: string | null

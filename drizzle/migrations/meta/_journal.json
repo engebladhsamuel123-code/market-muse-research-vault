@@ -36,6 +36,13 @@
       "when": 1795702810945,
       "tag": "0004_price_history_provider_symbol",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795954829023,
+      "tag": "0005_create_quant_metrics",
+      "breakpoints": true
     }
   ]
 }
