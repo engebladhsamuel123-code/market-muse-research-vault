@@ -27,7 +27,7 @@ export function calculateQuant(barsIn:Bar[],benchmarkIn?:{symbol:string;bars:Bar
   const m={} as QuantMetrics;
   for(const [k,days] of PERIODS){const v=periodReturn(bars,px,days);m[`return_${k}`]=v;if(v==null)missing.push(`Insufficient history for ${k.toUpperCase()} return.`);}
   const bench=benchmarkIn?.bars.length?[...benchmarkIn.bars].sort((a,b)=>a.date.localeCompare(b.date)):null;const bpx=bench?prices(bench):null;
-  for(const [k,days] of PERIODS.slice(1)){const key=`rs_${k}` as const;const own=m[`return_${k}`];if(!bench||!bpx){m[key]=null;missing.push(`No verified benchmark for ${k.toUpperCase()} relative strength.`);continue;}
+  for(const [k,days] of PERIODS.slice(1)){const key=`rs_${k}` as 'rs_1m'|'rs_3m'|'rs_6m'|'rs_1y';const own=m[`return_${k}`];if(!bench||!bpx){m[key]=null;missing.push(`No verified benchmark for ${k.toUpperCase()} relative strength.`);continue;}
     if(bench[bench.length-1]!.date!==bars[bars.length-1]!.date){m[key]=null;missing.push(`Benchmark's latest date doesn't match for ${k.toUpperCase()} relative strength.`);continue;}
     const b=periodReturn(bench,bpx,days);if(own==null||b==null){m[key]=null;missing.push(`Insufficient ${own==null?'':'benchmark '}history for ${k.toUpperCase()} relative strength.`);continue;}
     m[key]=own-b;}
@@ -42,7 +42,7 @@ export function calculateQuant(barsIn:Bar[],benchmarkIn?:{symbol:string;bars:Bar
   const momParts=PERIODS.flatMap(([k,,s])=>{const v=m[`return_${k}`];return v==null?[]:[band(v,s)];});
   const momentum=m.return_3m!=null&&momParts.length>=3?avg(momParts):null;
   const trend=m.price_vs_sma20!=null&&m.price_vs_sma50!=null&&m.price_vs_sma200!=null?avg([band(m.price_vs_sma20,5),band(m.price_vs_sma50,10),band(m.price_vs_sma200,20)]):null;
-  const rsParts=PERIODS.slice(1).flatMap(([k,,s])=>{const v=m[`rs_${k}` as const];return v==null?[]:[band(v,s)];});
+  const rsParts=PERIODS.slice(1).flatMap(([k,,s])=>{const v=m[`rs_${k}` as 'rs_1m'|'rs_3m'|'rs_6m'|'rs_1y'];return v==null?[]:[band(v,s)];});
   const relative=rsParts.length>=2?avg(rsParts):null;
   // Lower volatility/drawdown → higher score. 10% vol → 100, 72.5% → 0; 0% drawdown → 100, −50% → 0.
   const risk=m.volatility_60d!=null?avg([clamp(100-(m.volatility_60d-10)*1.6),clamp(100+m.max_drawdown*2)]):null;
