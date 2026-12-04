@@ -43,6 +43,13 @@
       "when": 1795954829023,
       "tag": "0005_create_quant_metrics",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796412469217,
+      "tag": "0006_create_real_research_evidence",
+      "breakpoints": true
     }
   ]
 }

@@ -16,3 +16,9 @@
 - [x] Confirm provider and API key
 - [x] Price history storage, stock charts, search, connection check
 - [x] Stock page EOD/Delayed labels and chart periods
+
+## Real macro, news sentiment and insider evidence
+- [ ] Store Riksbank observations, EODHD news metadata and Finansinspektionen insider transactions
+- [ ] Add deterministic macro, sentiment and insider calculations with unit tests
+- [ ] Feed only aggregated evidence to macro and sentiment agents; keep BUY gated by fundamentals or valuation
+- [ ] Verify the research flow, provider routes, labels and request caching
