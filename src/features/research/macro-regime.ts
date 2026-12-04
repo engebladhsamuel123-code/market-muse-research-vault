@@ -24,7 +24,7 @@ const latest=(rows:MacroObservation[])=>rows.at(-1)??null;
 function baseline(rows:MacroObservation[],days=180):MacroObservation|null{
   const end=latest(rows);if(!end)return null;
   const target=Date.parse(end.observed_at.slice(0,10)+'T00:00:00Z')-days*DAY;
-  return rows.filter(r=>Date.parse(r.observed_at.slice(0,10)+'T00        :00Z'.replace('        ',''))<=target).at(-1)??null;
+  return rows.filter(r=>Date.parse(`${r.observed_at.slice(0,10)}T00:00:00Z`)<=target).at(-1)??null;
 }
 function change(rows:MacroObservation[],percent:boolean):number|null{
   const end=latest(rows),start=baseline(rows);if(!end||!start||end.observed_at===start.observed_at)return null;

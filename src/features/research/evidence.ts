@@ -22,7 +22,7 @@ const SPECS:Spec[]=[
   {key:'return_1m',dataType:'momentum',unit:'percent',period:'1M',label:'Return 1M (%)'},
   {key:'rs_3m',dataType:'relative_strength',unit:'percent',period:'3M',label:'Relative strength 3M vs benchmark (%)'},
 ];
-export type EvidenceItem={id:string;label:string;dataType:FinancialPoint['dataType'];period:string;value:number;unit:FinancialPoint['unit'];provenance:'real'|'calculated'};
+export type EvidenceItem={id:string;label:string;dataType:FinancialPoint['dataType'];period:string;value:number;unit:FinancialPoint['unit'];provenance:'real'|'calculated';source?:string};
 /** One real closing price plus calculated points that each cite that close as input. Nothing is invented: null metrics are skipped. */
 export function buildQuantEvidence(row:QuantEvidenceInput,uuid:()=>string=()=>crypto.randomUUID()):{points:FinancialPoint[];items:EvidenceItem[];skipped:string[]}{
   const points:FinancialPoint[]=[];const items:EvidenceItem[]=[];const skipped:string[]=[];

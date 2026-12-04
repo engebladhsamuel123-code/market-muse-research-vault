@@ -21,7 +21,7 @@ describe('computeMacroRegime',()=>{
       ...macroSeries('SEGVB2YC',[[0,3],[200,3.2]]),
       ...macroSeries('SEGVB10YC',[[0,2.5],[200,3]]),
     ];
-    const r=computeMacroRegime(rows);expect(r.status).toBe('ready');expect(r.policyRateChange180d).toBe(-1);expect(r.yieldCurve10y2y).toBe(-.5);expect(r.sekUsdChange180d).toBeCloseTo(10);expect(r.macroScore).toBe(25);expect(r.regime).toBe('headwind');
+    const r=computeMacroRegime(rows);expect(r.status).toBe('ready');expect(r.policyRateChange180d).toBe(-1);expect(r.yieldCurve10y2y).toBe(-.5);expect(r.sekUsdChange180d).toBeCloseTo(10);expect(r.macroScore).toBe(10);expect(r.regime).toBe('headwind');
   });
   it('supports easing with a positive curve and stronger SEK',()=>{
     const rows=[

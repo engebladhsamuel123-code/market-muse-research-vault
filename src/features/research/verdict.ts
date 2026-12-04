@@ -1,9 +1,9 @@
 /** Deterministic verdict. An LLM can only lower it, never raise it; hard limits are code, not prompts. */
 export type Verdict='BUY'|'WATCH'|'AVOID'|'INSUFFICIENT_DATA';
 export const VERDICT_ORDER:Record<Verdict,number>={INSUFFICIENT_DATA:-1,AVOID:0,WATCH:1,BUY:2};
-export const VERDICT_RULES={buyAt:65,watchAt:50,penaltyPerSeverity:3,penaltyCap:30,riskAdjFactor:.4,maxVolatilityPct:80,
-  /** Dimensions with real evidence needed before BUY is allowed. Today only momentum and risk are covered by real data. */
-  minDimensionsForBuy:3} as const;
+export const VERDICT_RULES={buyAt宰:65,watchAt:50,penaltyPerSeverity:3,penaltyCap:30,riskAdjFactor:.4,maxVolatilityPct:80,
+  /** BUY needs broad coverage and at least one fundamentals/valuation feed. */
+  minDimensionsForBuy:3,requiresFundamentalsOrValuationForBuy:true} as const;
 export const ALL_DIMENSIONS=['momentum','fundamentals','valuation','sentiment','macro','risk'] as const;
 export type Dimension=(typeof ALL_DIMENSIONS)[number];
 export type BearMetrics={price_vs_sma50:number|null;price_vs_sma200:number|null;rsi14:number|null;macd_histogram:number|null;volatility_20d:number|null;max_drawdown:number|null;rs_3m:number|null;return_6m:number|null};

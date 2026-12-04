@@ -26,7 +26,7 @@ export function computeSentiment(articles:SentimentArticle[],asOf:string):Sentim
   const reason=recentScored.length<5?`Only ${recentScored.length} articles with sentiment in the last 30 days; at least 5 are required.`:priorAvg==null?'No scored articles in the prior 31–90 day window; shift and score are unavailable.':null;
   return {status:score!=null&&reason==null?'ready':'insufficient_data',recentAvg,priorAvg,shift,articleCount:recent.length,score,recentIds:recent.map(a=>a.id),priorIds:priorScored.map(a=>a.id),reason};
 }
-export function buildSentimentEvidence(articles:SentimentArticle[],asOf:string,currency:string,uuid:()=>string=()=>crypto.randomUUID()):{result:SentimentResult;points:FinancialPoint[];items:EvidenceItem[]}{
+export function buildSentimentEvidence(articles:SentimentArticle[],ticker:string,asOf:string,currency:string,uuid:()=>string=()=>crypto.randomUUID()):{result:SentimentResult;points:FinancialPoint[];items:EvidenceItem[]}{
   const result=computeSentiment(articles,asOf);const points:FinancialPoint[]=[];const items:EvidenceItem[]=[];
   if(result.status!=='ready')return {result,points,items};
   const add=(dataType:FinancialPoint['dataType'],period:string,value:number,unit:FinancialPoint['unit'],label:string,inputPointIds:string[])=>{
