@@ -1,12 +1,12 @@
 /** Deterministic verdict. An LLM can only lower it, never raise it; hard limits are code, not prompts. */
 export type Verdict='BUY'|'WATCH'|'AVOID'|'INSUFFICIENT_DATA';
 export const VERDICT_ORDER:Record<Verdict,number>={INSUFFICIENT_DATA:-1,AVOID:0,WATCH:1,BUY:2};
-export const VERDICT_RULES={buyAt宰:65,watchAt:50,penaltyPerSeverity:3,penaltyCap:30,riskAdjFactor:.4,maxVolatilityPct:80,
+export const VERDICT_RULES={buyAt:65,watchAt:50,penaltyPerSeverity:3,penaltyCap:30,riskAdjFactor:.4,maxVolatilityPct:80,
   /** BUY needs broad coverage and at least one fundamentals/valuation feed. */
   minDimensionsForBuy:3,requiresFundamentalsOrValuationForBuy:true} as const;
 export const ALL_DIMENSIONS=['momentum','fundamentals','valuation','sentiment','macro','risk'] as const;
 export type Dimension=(typeof ALL_DIMENSIONS)[number];
-export type BearMetrics={price_vs_sma50:number|null;price_vs_sma200:number|null;rsi14:number|null;macd_histogram:number|null;volatility_20d:number|null;max_drawdown:number|null;rs_3m:number|null;return_6m:number|null};
+export type BearMetrics={price_vs_sma50:number|null;price_vs_sma200:number|null;rsi14:number|null;macd_histogram:number|null;volatility_20d:number|null;max_drawdown:number|null;rs_3m:number|null;return_6m:number|null;sentiment_shift?:number|null;sentiment_recent?:number|null;insider_net_90d?:number|null;macro_regime?:string|null};
 export type Flag={id:string;text:string;severity:1|2|3|4};
 const f=(id:string,text:string,severity:1|2|3|4):Flag=>({id,text,severity});
 /** Rule-based bear case: always computed, so a model cannot talk it away. */
@@ -21,6 +21,10 @@ export function bearFlags(m:BearMetrics):Flag[]{
   if(m.max_drawdown!=null&&m.max_drawdown<-40)out.push(f('deep_drawdown','Deep drawdown in the available history',2));
   if(m.rs_3m!=null&&m.rs_3m<0)out.push(f('lags_benchmark','Lagging its benchmark over 3 months',2));
   if(m.return_6m!=null&&m.return_6m<-15)out.push(f('weak_6m','Down more than 15% over six months',2));
+  if(m.sentiment_shift!=null&&m.sentiment_shift<-.2)out.push(f('sentiment_shift_negative','News sentiment has turned clearly more negative',2));
+  if(m.sentiment_recent!=null&&m.sentiment_recent<-.2)out.push(f('sentiment_negative','Recent news sentiment is negative',2));
+  if(m.insider_net_90d!=null&&m.insider_net_90d<0)out.push(f('insider_net_selling','Insiders were net sellers over the last 90 days',1));
+  if(m.macro_regime==='headwind')out.push(f('macro_headwind','Macro environment is a headwind',1));
   return out;
 }
 export type Decision={verdict:Verdict;finalScore:number|null;penalty:number;riskAdjustment:number;notes:string[];coveredDimensions:Dimension[]};
@@ -41,6 +45,9 @@ export function decideVerdict(i:{quantScore:number|null;riskScore:number|null;vo
   else verdict='AVOID';
   if(verdict==='BUY'&&i.covered.length<R.minDimensionsForBuy){
     verdict='WATCH';notes.push(`BUY needs real evidence in at least ${R.minDimensionsForBuy} of 6 dimensions; only ${i.covered.length} covered (${i.covered.join(', ')}). Fundamentals, valuation, sentiment and macro are not connected yet.`);
+  }
+  if(verdict==='BUY'&&R.requiresFundamentalsOrValuationForBuy&&!i.covered.some(d=>d==='fundamentals'||d==='valuation')){
+    verdict='WATCH';notes.push('BUY needs real evidence for fundamentals or valuation; neither is covered.');
   }
   if(i.llmCap&&VERDICT_ORDER[i.llmCap]>=0&&VERDICT_ORDER[i.llmCap]<VERDICT_ORDER[verdict]){notes.push(`Portfolio-manager agent lowered ${verdict} to ${i.llmCap}.`);verdict=i.llmCap;}
   return {verdict,finalScore,penalty,riskAdjustment:riskAdj,notes,coveredDimensions:i.covered};
