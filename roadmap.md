@@ -1,4 +1,9 @@
 # AI Investor
+## News Watch
+- [ ] Verify official feeds and implement isolated collection, deduplication and budgets
+- [ ] Strict AI triage, display-only briefings and classified sentiment evidence
+- [ ] Owner-scoped news alerts, real news page and stock news panel
+- [ ] Schedule collection, test rules and verify signed-in flow
 - [ ] Research terminal, all nine pages and stock detail
 - [ ] Provenance-aware demo data, weighted scoring and tests
 - [ ] Private Cloud schema, saved watchlists, alerts and portfolio
