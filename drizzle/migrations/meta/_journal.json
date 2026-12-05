@@ -50,6 +50,13 @@
       "when": 1796412469217,
       "tag": "0006_create_real_research_evidence",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796463202522,
+      "tag": "0007_news_watch",
+      "breakpoints": true
     }
   ]
 }

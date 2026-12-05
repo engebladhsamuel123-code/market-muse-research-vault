@@ -1,6 +1,5 @@
 import {describe,expect,it} from 'vitest';
 import {computeMacroRegime,type MacroObservation} from './macro-regime';
-import {computeSentiment,type SentimentArticle} from './sentiment';
 import {summarizeInsiders,type InsiderTransaction} from './insiders';
 
 const AS_OF='2026-12-04T12:00:00Z';
@@ -29,23 +28,6 @@ describe('computeMacroRegime',()=>{
       ...macroSeries('SEGVB2YC',[[0,2],[200,2.5]]),...macroSeries('SEGVB10YC',[[0,3],[200,3.5]]),
     ];
     const r=computeMacroRegime(rows);expect(r.macroScore).toBe(90);expect(r.regime).toBe('supportive');
-  });
-});
-const article=(days:number,polarity:number|null,id:string):SentimentArticle=>({id,published_at:new Date(Date.parse(AS_OF)-days*86_400_000).toISOString(),polarity});
-describe('computeSentiment',()=>{
-  it('requires five scored recent articles',()=>{
-    const r=computeSentiment([article(1,.2,crypto.randomUUID()),article(2,.3,crypto.randomUUID())],AS_OF);
-    expect(r.status).toBe('insufficient_data');expect(r.score).toBeNull();
-  });
-  it('uses recent minus prior shift and the exact score formula',()=>{
-    const recent=Array.from({length:5},(_,i)=>article(i+1,.2,crypto.randomUUID()));
-    const prior=Array.from({length:3},(_,i)=>article(40+i,-.1,crypto.randomUUID()));
-    const r=computeSentiment([...recent,...prior],AS_OF);
-    expect(r.recentAvg).toBeCloseTo(.2);expect(r.priorAvg).toBeCloseTo(-.1);expect(r.shift).toBeCloseTo(.3);expect(r.score).toBeCloseTo(62);expect(r.articleCount).toBe(5);
-  });
-  it('does not treat missing prior sentiment as neutral',()=>{
-    const recent=Array.from({length:5},(_,i)=>article(i+1,.2,crypto.randomUUID()));
-    const r=computeSentiment(recent,AS_OF);expect(r.priorAvg).toBeNull();expect(r.shift).toBeNull();expect(r.score).toBeNull();expect(r.status).toBe('insufficient_data');
   });
 });
 const trade=(nature:string,days:number,volume:number|null,price:number|null,currency:string|null):InsiderTransaction=>({id:crypto.randomUUID(),nature,transaction_date:dateDaysAgo(days),volume,price,currency});

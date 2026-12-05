@@ -179,6 +179,25 @@ export type Database = {
           },
         ]
       }
+      api_budget: {
+        Row: {
+          day: string
+          provider: string
+          used: number
+        }
+        ComputedFields: never
+        Insert: {
+          day?: string
+          provider: string
+          used?: number
+        }
+        Update: {
+          day?: string
+          provider?: string
+          used?: number
+        }
+        Relationships: []
+      }
       backtest_results: {
         Row: {
           backtest_id: string
@@ -594,6 +613,45 @@ export type Database = {
           },
         ]
       }
+      news_alerts: {
+        Row: {
+          created_at: string
+          id: string
+          item_id: string
+          kind: string
+          read_at: string | null
+          ticker: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_id: string
+          kind: string
+          read_at?: string | null
+          ticker?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_id?: string
+          kind?: string
+          read_at?: string | null
+          ticker?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "news_alerts_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "news_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       news_articles: {
         Row: {
           fetched_at: string
@@ -631,6 +689,259 @@ export type Database = {
           published_at?: string
           ticker?: string
           url?: string
+        }
+        Relationships: []
+      }
+      news_briefings: {
+        Row: {
+          bullets: string[]
+          created_at: string
+          day: string
+          headline: string
+          id: string
+          items_cited: string[]
+          kind: string
+          model: string
+          ticker: string
+        }
+        ComputedFields: never
+        Insert: {
+          bullets: string[]
+          created_at?: string
+          day?: string
+          headline: string
+          id?: string
+          items_cited: string[]
+          kind: string
+          model: string
+          ticker?: string
+        }
+        Update: {
+          bullets?: string[]
+          created_at?: string
+          day?: string
+          headline?: string
+          id?: string
+          items_cited?: string[]
+          kind?: string
+          model?: string
+          ticker?: string
+        }
+        Relationships: []
+      }
+      news_classification: {
+        Row: {
+          classified_at: string
+          confidence: string
+          event_type: string
+          importance: string
+          item_id: string
+          model: string
+          sentiment: string
+          tickers: string[]
+          topics: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          classified_at?: string
+          confidence: string
+          event_type: string
+          importance: string
+          item_id: string
+          model: string
+          sentiment: string
+          tickers?: string[]
+          topics?: string[]
+        }
+        Update: {
+          classified_at?: string
+          confidence?: string
+          event_type?: string
+          importance?: string
+          item_id?: string
+          model?: string
+          sentiment?: string
+          tickers?: string[]
+          topics?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "news_classification_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "news_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      news_duplicates: {
+        Row: {
+          item_id: string
+          source_id: string
+          url: string
+          url_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          item_id: string
+          source_id: string
+          url: string
+          url_hash: string
+        }
+        Update: {
+          item_id?: string
+          source_id?: string
+          url?: string
+          url_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "news_duplicates_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "news_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "news_duplicates_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "news_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      news_items: {
+        Row: {
+          fetched_at: string
+          id: string
+          language: string
+          matched_tickers: string[]
+          matched_topics: string[]
+          provider_id: string
+          provider_polarity: number | null
+          published_at: string
+          reason: string | null
+          source_id: string
+          status: string
+          title: string
+          title_hash: string
+          url: string
+          url_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          fetched_at?: string
+          id?: string
+          language: string
+          matched_tickers?: string[]
+          matched_topics?: string[]
+          provider_id: string
+          provider_polarity?: number | null
+          published_at: string
+          reason?: string | null
+          source_id: string
+          status?: string
+          title: string
+          title_hash: string
+          url: string
+          url_hash: string
+        }
+        Update: {
+          fetched_at?: string
+          id?: string
+          language?: string
+          matched_tickers?: string[]
+          matched_topics?: string[]
+          provider_id?: string
+          provider_polarity?: number | null
+          published_at?: string
+          reason?: string | null
+          source_id?: string
+          status?: string
+          title?: string
+          title_hash?: string
+          url?: string
+          url_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "news_items_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "news_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      news_sources: {
+        Row: {
+          active: boolean
+          category: string
+          etag: string | null
+          id: string
+          kind: string
+          language: string
+          last_error: string | null
+          last_modified: string | null
+          last_success_at: string | null
+          name: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          category: string
+          etag?: string | null
+          id: string
+          kind: string
+          language?: string
+          last_error?: string | null
+          last_modified?: string | null
+          last_success_at?: string | null
+          name: string
+          url: string
+        }
+        Update: {
+          active?: boolean
+          category?: string
+          etag?: string | null
+          id?: string
+          kind?: string
+          language?: string
+          last_error?: string | null
+          last_modified?: string | null
+          last_success_at?: string | null
+          name?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      news_watch_state: {
+        Row: {
+          completed_at: string | null
+          id: string
+          last_error: string | null
+          locked_until: string | null
+          paused: boolean
+          started_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          id: string
+          last_error?: string | null
+          locked_until?: string | null
+          paused?: boolean
+          started_at?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          last_error?: string | null
+          locked_until?: string | null
+          paused?: boolean
+          started_at?: string | null
         }
         Relationships: []
       }
@@ -1026,8 +1337,10 @@ export type Database = {
           current_price_point_id: string | null
           exchange: string | null
           is_demo: boolean
+          isin: string | null
           market_cap: number | null
           name: string
+          news_aliases: string[]
           price_source: string | null
           price_timestamp: string | null
           provider_symbols: NonNullable<Json>
@@ -1044,8 +1357,10 @@ export type Database = {
           current_price_point_id?: string | null
           exchange?: string | null
           is_demo?: boolean
+          isin?: string | null
           market_cap?: number | null
           name: string
+          news_aliases?: string[]
           price_source?: string | null
           price_timestamp?: string | null
           provider_symbols?: NonNullable<Json>
@@ -1061,8 +1376,10 @@ export type Database = {
           current_price_point_id?: string | null
           exchange?: string | null
           is_demo?: boolean
+          isin?: string | null
           market_cap?: number | null
           name?: string
+          news_aliases?: string[]
           price_source?: string | null
           price_timestamp?: string | null
           provider_symbols?: NonNullable<Json>
@@ -1212,9 +1529,23 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_news_job: { Args: { p_id: string }; Returns: boolean }
+      emit_news_alert: {
+        Args: {
+          p_item: string
+          p_kind: string
+          p_ticker: string
+          p_user: string
+        }
+        Returns: string
+      }
       ingest_financial_batch: {
         Args: { _points: Json; _prices: Json; _run: Json }
         Returns: string
+      }
+      reserve_api_budget: {
+        Args: { p_cost: number; p_limit: number; p_provider: string }
+        Returns: boolean
       }
     }
     Enums: {
