@@ -23,6 +23,7 @@
 - [x] Stock page EOD/Delayed labels and chart periods
 
 ## Real macro, news sentiment and insider evidence
+- [x] Integrate uploaded Riksbank source and research pipeline; verify official series, macro evidence and signed-in research
 - [ ] Store Riksbank observations, EODHD news metadata and Finansinspektionen insider transactions
 - [ ] Add deterministic macro, sentiment and insider calculations with unit tests
 - [ ] Feed only aggregated evidence to macro and sentiment agents; keep BUY gated by fundamentals or valuation

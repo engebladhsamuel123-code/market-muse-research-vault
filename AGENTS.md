@@ -35,3 +35,4 @@ use the editor.
 - Browser account operations use the generated Cloud client with owner-scoped RLS; introduce authenticated server functions for future provider or model calls, never browser secrets.
 - Store only basic profile fields and preferences; add future authorization in a separate protected roles table, never editable profile metadata.
 - Personal portfolio cost basis stays in native currencies; do not aggregate unlike currencies or calculate returns without actual quotes and FX data.
+- Refresh official macro observations in a server-only ingestion helper and pass only provenance-bound summaries into research; missing observations must never become invented macro evidence.

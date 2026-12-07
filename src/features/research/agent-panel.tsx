@@ -25,7 +25,7 @@ function Body({r}:{r:PipelineResult}){
     <p className="muted text-xs mt-3">Evidence covers {r.covered.join(', ')||'nothing'}. Not covered: {r.missing.join(', ')}.</p>
     <div className="mt-4">{r.agents.map(a=><AgentCard key={a.id} a={a}/>)}</div>
     <details className="mt-4"><summary className="muted text-xs">Evidence given to the agents ({r.evidence.length} points)</summary>
-      <div className="metric-list mt-2">{r.evidence.map(e=><div key={e.id}><span className="muted">{e.label} · {e.provenance}</span><span className="mono">{e.value.toFixed(2)}</span></div>)}</div></details>
+      <div className="metric-list mt-2">{r.evidence.map(e=><div key={e.id}><span className="muted">{e.label} · {e.provenance}<small className="block">{e.source}</small></span><span className="mono">{e.value.toFixed(2)}</span></div>)}</div></details>
     <p className="data-count">AI-generated interpretation of calculated evidence{r.model?` (model: ${r.model})`:''}, as of {new Date(r.asOf).toLocaleString()}. Prices from EODHD up to {r.calculationDate}. Agents see only the evidence above; numbers they state must match it. Research support, not investment advice.</p>
   </>;
 }
